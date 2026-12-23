@@ -1,0 +1,20 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer wrap">
+  <p class="cap">© {year} Malin</p>
+  <a class="cap" href="#main">
+    Back to top
+  </a>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+  }
+</style>
