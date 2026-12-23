@@ -1,14 +1,61 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Malin</title>
-  </head>
-  <body>
+<BaseLayout
+  title="Malin"
+  description="Malin, Software Engineering and Management student. Projects, journey and contact."
+>
+  <!-- A stand-in for the koi pond, which arrives in Phase 6 -->
+  <section class="hero" data-nav-dark>
+    <p class="cap">Software Engineering &amp; Management student</p>
     <h1>Malin</h1>
-    <p>A zen koi pond is coming.</p>
-  </body>
-</html>
+  </section>
+
+  <section class="sample wrap">
+    <p class="cap">Design system</p>
+    <h2>A koi pond is coming.</h2>
+    <p>
+      This page shows the fonts, colours and spacing every section will use.
+      Scroll up and down to see the menu change.
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    place-content: center;
+    gap: var(--space-m);
+    min-height: 100vh;
+    background: var(--color-deep);
+    color: var(--color-cream);
+    text-align: center;
+  }
+
+  .hero h1 {
+    color: var(--color-cream);
+    font-size: var(--text-display);
+    line-height: 0.8;
+  }
+
+  .sample {
+    min-height: 100vh;
+    padding-block: var(--space-section);
+  }
+
+  .sample .cap {
+    margin-bottom: var(--space-m);
+    color: var(--color-muted);
+  }
+
+  .sample h2 {
+    margin-bottom: var(--space-l);
+    font-size: var(--text-statement);
+  }
+
+  .sample p:last-child {
+    max-width: 38rem;
+    font-size: var(--text-lead);
+  }
+</style>

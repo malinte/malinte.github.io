@@ -1,0 +1,53 @@
+/*
+ * Design tokens: every colour, font, size and space on the site comes from here.
+ * If something new seems to need a value, try an existing token first.
+ */
+:root {
+  /* Colours */
+  --color-paper: #efede8;
+  --color-ink: #1b1b19;
+  --color-body: #3d3c38;
+  --color-muted: #76736c;
+  --color-line: #d5d2ca;
+  --color-cream: #f3eee3;
+  --color-deep: #0b2524;
+  --color-koi: #c8582f;
+
+  /* Font families (the font files are loaded in BaseLayout) */
+  --font-serif: 'Instrument Serif', georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+
+  /* Type scale: fluid sizes grow with the screen between a min and a max */
+  --text-caption: 0.75rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-h3: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-h2: clamp(3rem, 6vw, 5.5rem);
+  --text-statement: clamp(2.125rem, 4.4vw, 4rem);
+  --text-display: clamp(6rem, 16vw, 15rem);
+
+  /* Spacing */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-section: clamp(6rem, 12vw, 10rem);
+
+  /* Layout */
+  --page-max: 80rem;
+  --page-margin: 2.5rem;
+  --grid-gap: 1.5rem;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fade: 0.4s;
+}
+
+@media (width <= 860px) {
+  :root {
+    --page-margin: 1.25rem;
+  }
+}

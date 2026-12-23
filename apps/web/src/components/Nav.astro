@@ -1,0 +1,85 @@
+---
+const links = [
+  { href: '/#about', label: 'About' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#journey', label: 'Journey' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header class="nav" data-nav>
+  <a class="mark" href="/">
+    Malin
+  </a>
+  <nav aria-label="Main">
+    <ul class="menu cap">
+      {links.map((link) => (
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // The nav is see-through over a dark hero (any element with data-nav-dark),
+  // and turns to paper once you scroll past it. Pages without one start on paper.
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const dark = document.querySelector<HTMLElement>('[data-nav-dark]');
+
+  if (nav) {
+    if (dark) {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          nav.classList.toggle('on-paper', !entry?.isIntersecting);
+        },
+        { rootMargin: '-64px 0px 0px 0px' },
+      );
+      observer.observe(dark);
+    } else {
+      nav.classList.add('on-paper');
+    }
+  }
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-m) var(--page-margin);
+    border-bottom: 1px solid transparent;
+    color: var(--color-cream);
+    transition:
+      color var(--duration-fade),
+      background-color var(--duration-fade),
+      border-color var(--duration-fade);
+  }
+
+  .nav.on-paper {
+    border-bottom-color: var(--color-line);
+    background: color-mix(in srgb, var(--color-paper) 90%, transparent);
+    color: var(--color-ink);
+    backdrop-filter: blur(8px);
+  }
+
+  .mark {
+    font: 400 1.625rem / 1 var(--font-serif);
+  }
+
+  .menu {
+    display: flex;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu a:hover {
+    color: var(--color-koi);
+    text-decoration: none;
+  }
+</style>
